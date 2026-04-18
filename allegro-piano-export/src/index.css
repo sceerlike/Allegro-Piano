@@ -1,0 +1,151 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Allegro Piano — Design System
+   Warm, refined, professional. Deep ebony, cream ivory, antique gold.
+   All colors MUST be HSL.
+*/
+
+@layer base {
+  :root {
+    --background: 36 30% 97%;
+    --foreground: 24 15% 12%;
+
+    --card: 36 25% 98%;
+    --card-foreground: 24 15% 12%;
+
+    --popover: 36 30% 97%;
+    --popover-foreground: 24 15% 12%;
+
+    /* Deep ebony — primary brand */
+    --primary: 24 18% 14%;
+    --primary-foreground: 40 35% 95%;
+
+    /* Antique gold accent */
+    --accent: 38 55% 48%;
+    --accent-foreground: 24 18% 10%;
+    --accent-glow: 42 78% 62%;
+
+    --secondary: 36 22% 92%;
+    --secondary-foreground: 24 18% 14%;
+
+    --muted: 34 18% 90%;
+    --muted-foreground: 24 10% 38%;
+
+    --destructive: 0 72% 45%;
+    --destructive-foreground: 40 35% 95%;
+
+    --border: 32 18% 86%;
+    --input: 32 18% 86%;
+    --ring: 38 55% 48%;
+
+    --radius: 0.375rem;
+
+    /* Brand-specific tokens */
+    --ivory: 40 40% 96%;
+    --ebony: 24 22% 10%;
+    --gold: 38 55% 48%;
+    --gold-light: 42 78% 62%;
+    --gold-dark: 34 60% 35%;
+
+    /* Gradients */
+    --gradient-gold: linear-gradient(135deg, hsl(var(--gold-dark)), hsl(var(--gold)) 50%, hsl(var(--gold-light)));
+    --gradient-ebony: linear-gradient(180deg, hsl(24 22% 10%), hsl(24 18% 16%));
+    --gradient-warm: linear-gradient(180deg, hsl(36 30% 97%), hsl(36 25% 93%));
+    --gradient-hero-overlay: linear-gradient(180deg, hsl(24 22% 8% / 0.55), hsl(24 22% 10% / 0.85));
+
+    /* Shadows */
+    --shadow-elegant: 0 20px 60px -20px hsl(24 22% 10% / 0.35);
+    --shadow-gold: 0 10px 40px -10px hsl(38 55% 48% / 0.4);
+    --shadow-soft: 0 4px 20px -4px hsl(24 22% 10% / 0.12);
+
+    /* Transitions */
+    --transition-elegant: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 240 5.3% 26.1%;
+    --sidebar-primary: 240 5.9% 10%;
+    --sidebar-primary-foreground: 0 0% 98%;
+    --sidebar-accent: 240 4.8% 95.9%;
+    --sidebar-accent-foreground: 240 5.9% 10%;
+    --sidebar-border: 220 13% 91%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+
+  .dark {
+    --background: 24 22% 8%;
+    --foreground: 40 35% 95%;
+    --card: 24 22% 10%;
+    --card-foreground: 40 35% 95%;
+    --popover: 24 22% 10%;
+    --popover-foreground: 40 35% 95%;
+    --primary: 40 35% 95%;
+    --primary-foreground: 24 22% 10%;
+    --secondary: 24 18% 16%;
+    --secondary-foreground: 40 35% 95%;
+    --muted: 24 18% 16%;
+    --muted-foreground: 36 15% 65%;
+    --accent: 38 55% 48%;
+    --accent-foreground: 24 22% 10%;
+    --border: 24 18% 18%;
+    --input: 24 18% 18%;
+    --ring: 38 55% 48%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    font-feature-settings: "ss01", "cv11";
+  }
+  h1, h2, h3, h4, h5 {
+    @apply font-serif;
+  }
+}
+
+@layer utilities {
+  .text-gradient-gold {
+    background: var(--gradient-gold);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .bg-gradient-gold { background: var(--gradient-gold); }
+  .bg-gradient-ebony { background: var(--gradient-ebony); }
+  .bg-gradient-warm { background: var(--gradient-warm); }
+  .shadow-elegant { box-shadow: var(--shadow-elegant); }
+  .shadow-gold { box-shadow: var(--shadow-gold); }
+  .shadow-soft { box-shadow: var(--shadow-soft); }
+
+  .fade-in-up {
+    animation: fadeInUp 0.9s var(--transition-elegant) both;
+  }
+  .key-accent {
+    position: relative;
+  }
+  .key-accent::after {
+    content: '';
+    position: absolute;
+    left: 0; bottom: -8px;
+    width: 48px; height: 2px;
+    background: var(--gradient-gold);
+  }
+  .key-accent-center::after {
+    left: 50%;
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: translateY(0); }
+}
